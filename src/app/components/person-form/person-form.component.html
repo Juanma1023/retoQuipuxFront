@@ -1,0 +1,53 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Nueva Persona</mat-card-title>
+      <mat-card-subtitle>Complete los datos para registrar una persona</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="personForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="name" placeholder="Ingrese el nombre" data-cy="input-name" />
+          <mat-error *ngIf="getError('name', 'required')">El nombre es requerido</mat-error>
+          <mat-error *ngIf="getError('name', 'minlength')">Mínimo 2 caracteres</mat-error>
+          <mat-error *ngIf="getError('name', 'maxlength')">Máximo 100 caracteres</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Apellido</mat-label>
+          <input matInput formControlName="lastName" placeholder="Ingrese el apellido" data-cy="input-last-name" />
+          <mat-error *ngIf="getError('lastName', 'required')">El apellido es requerido</mat-error>
+          <mat-error *ngIf="getError('lastName', 'minlength')">Mínimo 2 caracteres</mat-error>
+          <mat-error *ngIf="getError('lastName', 'maxlength')">Máximo 100 caracteres</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Documento</mat-label>
+          <input matInput formControlName="document" placeholder="Solo números" data-cy="input-document" />
+          <mat-error *ngIf="getError('document', 'required')">El documento es requerido</mat-error>
+          <mat-error *ngIf="getError('document', 'pattern')">Solo se permiten números (máx. 20 dígitos)</mat-error>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/persons">
+            <mat-icon>arrow_back</mat-icon>
+            Cancelar
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="loading"
+            data-cy="btn-submit"
+          >
+            <mat-icon>save</mat-icon>
+            Guardar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

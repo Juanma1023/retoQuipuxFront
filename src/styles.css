@@ -1,0 +1,68 @@
+
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: #f5f5f5;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+
+.snack-success .mdc-snackbar__surface,
+.snack-success {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.snack-error .mdc-snackbar__surface,
+.snack-error {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+.json-output {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: 'Courier New', Courier, monospace;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 400px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 8px;
+    margin: 12px auto;
+  }
+
+  .mat-column-id,
+  .mat-column-document {
+    display: none;
+  }
+}
+

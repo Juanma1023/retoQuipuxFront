@@ -1,0 +1,53 @@
+<div class="container">
+
+  <ng-container *ngIf="person; else noData">
+    <mat-card data-cy="person-detail-card">
+      <mat-card-header>
+        <mat-card-title>Detalle de Persona #{{ person.id }}</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <table class="detail-table">
+          <tbody>
+            <tr>
+              <th>ID</th>
+              <td>{{ person.id }}</td>
+            </tr>
+            <tr>
+              <th>Nombre</th>
+              <td>{{ person.name }}</td>
+            </tr>
+            <tr>
+              <th>Apellido</th>
+              <td>{{ person.lastName }}</td>
+            </tr>
+            <tr>
+              <th>Documento</th>
+              <td>{{ person.document }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-button routerLink="/persons">
+          <mat-icon>arrow_back</mat-icon>
+          Volver a la lista
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </ng-container>
+
+  <ng-template #noData>
+    <mat-card *ngIf="notFound; else loading">
+      <mat-card-content>
+        <p><mat-icon color="warn">error_outline</mat-icon> Persona no encontrada.</p>
+        <button mat-button routerLink="/persons">Volver a la lista</button>
+      </mat-card-content>
+    </mat-card>
+    <ng-template #loading>
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    </ng-template>
+  </ng-template>
+
+</div>

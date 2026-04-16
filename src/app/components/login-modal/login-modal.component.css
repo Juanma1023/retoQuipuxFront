@@ -1,0 +1,29 @@
+.full-width {
+  width: 100%;
+}
+
+.subtitle {
+  margin-bottom: 16px;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 14px;
+}
+
+.error-message {
+  color: #f44336;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.error-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.lock-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}

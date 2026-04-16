@@ -1,0 +1,78 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Consulta de Nacionalidad</mat-card-title>
+      <mat-card-subtitle>Predice la nacionalidad de un nombre</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="lookupForm" (ngSubmit)="onSearch()" novalidate class="search-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre a consultar</mat-label>
+          <input
+            matInput
+            formControlName="name"
+            placeholder="Ej: Juan, Maria, Carlos..."
+            data-cy="input-nationality-name"
+          />
+          <mat-error *ngIf="lookupForm.get('name')?.touched && lookupForm.get('name')?.hasError('required')">
+            El nombre es requerido
+          </mat-error>
+          <mat-error *ngIf="lookupForm.get('name')?.touched && lookupForm.get('name')?.hasError('minlength')">
+            Mínimo 2 caracteres
+          </mat-error>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="searching"
+          data-cy="btn-search-nationality"
+        >
+          <mat-icon>search</mat-icon>
+          {{ searching ? 'Buscando...' : 'Buscar Nacionalidad' }}
+        </button>
+      </form>
+
+      <!-- Result Card -->
+      <div *ngIf="result" class="result-section" data-cy="nationality-result">
+        <mat-card class="result-card">
+          <mat-card-content>
+            <div class="result-header">
+              <mat-icon color="primary" class="result-icon">public</mat-icon>
+              <div>
+                <p class="result-label">País predicho para "<strong>{{ result.name }}</strong>":</p>
+                <p class="country-name" data-cy="predicted-country">{{ result.country }}</p>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Raw JSON Expansion Panel -->
+        <mat-expansion-panel *ngIf="rawNationalizeJson" class="raw-panel" data-cy="raw-json-panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>code</mat-icon>
+              &nbsp;Respuesta Raw de nationalize.io
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <pre class="json-output" data-cy="raw-json-output">{{ rawNationalizeJson }}</pre>
+        </mat-expansion-panel>
+      </div>
+
+      <!-- Error Section -->
+      <div *ngIf="error" class="error-section">
+        <mat-card class="error-card">
+          <mat-card-content>
+            <div class="error-header">
+              <mat-icon color="warn">error_outline</mat-icon>
+              <span>{{ error }}</span>
+            </div>
+            <pre *ngIf="rawErrorJson" class="json-output error-json">{{ rawErrorJson }}</pre>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

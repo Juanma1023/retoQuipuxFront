@@ -1,0 +1,39 @@
+.actions-bar {
+  margin-bottom: 16px;
+}
+
+.table-loading {
+  margin-bottom: 8px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.full-width-table {
+  width: 100%;
+}
+
+.no-data {
+  text-align: center;
+  padding: 24px;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.masked-cell {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.masked-text {
+  color: #9e9e9e;
+  letter-spacing: 2px;
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+.masked-text.revealed {
+  color: inherit;
+  letter-spacing: normal;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  user-select: text;
+}
